@@ -14,8 +14,6 @@ import { indexOf } from "@/utils/emphasis";
 import { pageMetadata } from "@/utils/seo";
 import { serviceData } from "@/utils/structuredData";
 
-export const instant = false;
-
 type Props = { params: Promise<{ slug: string }> };
 
 const RELATED_COUNT = 3;

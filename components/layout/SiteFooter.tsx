@@ -1,13 +1,10 @@
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { BRAND } from "@/constants/brand";
 import { FOOTER_LINKS, SERVICE_NAV } from "@/constants/routes";
 import { WA } from "@/constants/whatsapp";
 
-async function currentYear() {
-  "use cache";
-  cacheLife("days");
+function currentYear() {
   return new Date().getFullYear();
 }
 
@@ -38,8 +35,8 @@ function LinkList({ links }: { links: readonly { label: string; href: string }[]
 
 // Night footer: a closing line and three columns of practical links, then the brand name rising
 // at full width as the last thing on the page.
-export async function SiteFooter() {
-  const year = await currentYear();
+export function SiteFooter() {
+  const year = currentYear();
   return (
     <footer className="band-night overflow-hidden pb-14 lg:pb-0">
       <div className="shell pt-20 md:pt-24">

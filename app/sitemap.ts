@@ -3,6 +3,8 @@ import { BRAND } from "@/constants/brand";
 import services from "@/constants/services/services.json";
 import { ROUTES, servicePath } from "@/constants/routes";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     ROUTES.home,

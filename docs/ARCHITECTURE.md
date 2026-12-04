@@ -5,6 +5,7 @@
 - Next.js 16 (App Router) + React 19 + TypeScript (strict)
 - Bun, Tailwind CSS 4, shadcn (base-nova), Framer Motion
 - Static JSON content under `constants/`
+- Static export: `output: "export"` writes HTML/CSS/JS to `out/` on `bun run build` (no Node server at request time; `images.unoptimized` is required)
 
 ## Layout
 
