@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { cn } from "cn";
-import { HeroBackdrop } from "@/components/home/hero/HeroBackdrop";
+import { HeroBackdrop, HeroFanSet } from "@/components/home/hero/HeroBackdrop";
 import { HeroCta } from "@/components/home/hero/HeroCta";
 import { HeroEdit } from "@/components/home/hero/HeroEdit";
 import { HeroFinale } from "@/components/home/hero/HeroFinale";
@@ -188,8 +188,13 @@ export function Hero() {
       className={cn(
         "hero-scroll band-night relative",
         "[--stage-h:max(24rem,calc(100svh-var(--header-h)-3.5rem))] lg:[--stage-h:max(28rem,calc(100svh-var(--header-h)))]",
-        "[--fan-y:46%] [--spread:0.55] [--frame-w:min(52vw,27svh,22rem)]",
-        "md:[--fan-y:42%] md:[--spread:0.85] md:[--frame-w:min(30vw,26svh,22rem)]",
+        // Phones: the fan fills whatever height is left between the headline and the wordmark
+        // (`cqh` of the fan box), so the prints never run into the copy on short screens.
+        "[--fan-y:50%] [--spread:0.55] [--frame-w:min(56vw,calc((100cqh_-_3rem)/1.6),22rem)]",
+        "[--word-size:min(0.6rem+6vw,8.5svh)] [--word-gap:0.75rem] [--copy-pb:1rem]",
+        "[--cta-size:5.5rem] [@media(max-height:680px)]:[--cta-size:5rem]",
+        "[--word-bottom:calc(var(--copy-pb)+var(--cta-size)+var(--word-gap))]",
+        "md:[--fan-y:42%] md:[--spread:0.85] md:[--frame-w:min(30vw,26svh,22rem)] md:[--cta-size:9rem]",
         "lg:[--fan-y:45%] lg:[--spread:1] lg:[--frame-w:min(17vw,28svh,19rem)]",
       )}
     >
@@ -216,8 +221,8 @@ export function Hero() {
             facts={hero.finale.facts}
             cue={hero.finale.cue}
           />
-          {/* Rest position: directly beneath the fan of prints. */}
-          <div className="hero-word absolute inset-x-0 top-[calc(var(--fan-y)+var(--frame-w)*0.86+2.25rem)] flex justify-center">
+          {/* Rest position: directly beneath the fan of prints — on phones, just above the actions. */}
+          <div className="hero-word absolute inset-x-0 bottom-[var(--word-bottom)] flex justify-center md:bottom-auto md:top-[calc(var(--fan-y)+var(--frame-w)*0.86+2.25rem)]">
             <HeroWordmark word={BRAND.name} className="text-night-ink" />
           </div>
           <p className="hero-tagline absolute inset-x-0 top-1/2 m-0 px-[var(--es-gutter)] text-center type-kicker text-[0.62rem] tracking-[0.2em] whitespace-nowrap text-night-ink/80 uppercase sm:text-[0.78rem] md:tracking-[0.32em]">
@@ -230,11 +235,13 @@ export function Hero() {
         ref={track}
         className="hero-track relative motion-safe:h-[280svh] lg:motion-safe:h-[360svh]"
       >
-        <div className="hero-stage sticky top-[var(--header-h)] isolate h-[var(--stage-h)] overflow-hidden">
+        {/* Phones: a column — kicker, headline, the fan filling what is left, room for the wordmark,
+            actions. Wide screens: the fan fills the stage and the copy sits in the lower corners. */}
+        <div className="hero-stage sticky top-[var(--header-h)] isolate flex h-[var(--stage-h)] flex-col overflow-hidden">
           <HeroBackdrop />
 
           <div className="hero-meta">
-            <div className="hero-intro shell flex items-start justify-between gap-6 pt-6 type-kicker tracking-[0.16em] text-night-ink/75 uppercase">
+            <div className="hero-intro shell flex items-start justify-between gap-6 pt-4 type-kicker tracking-[0.16em] text-night-ink/75 uppercase md:pt-6">
               <span>{hero.kicker}</span>
               <span className="hidden text-right sm:block">
                 {BRAND.hoursLine}
@@ -242,36 +249,51 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Studio registration marks around the fan (wide screens). */}
-          <div
-            aria-hidden
-            className="hero-marks pointer-events-none absolute top-[var(--fan-y)] left-1/2 hidden h-[calc(var(--frame-w)*2)] w-[calc(var(--frame-w)*3.9)] -translate-x-1/2 -translate-y-1/2 lg:block"
-          >
-            {[
-              "top-0 left-0",
-              "top-0 right-0",
-              "bottom-0 left-0",
-              "bottom-0 right-0",
-            ].map((corner) => (
-              <span
-                key={corner}
-                className={`hero-mark absolute ${corner} size-3`}
-              />
-            ))}
+          <div className="hero-copy relative z-[60] px-[var(--es-gutter)] pt-2 md:absolute md:bottom-8 md:left-0 md:pt-0 lg:bottom-10">
+            <div className="hero-intro max-w-[20rem] md:max-w-[19rem]">
+              <h1
+                id="hero-title"
+                className="m-0 font-heading text-[clamp(1.5rem,1rem+2vw,3.2rem)] leading-[1.02] tracking-[-0.03em] text-night-ink md:text-[clamp(1.8rem,1rem+2vw,3.2rem)] [&_em]:text-current"
+              >
+                {emphasis(hero.title)}
+              </h1>
+            </div>
           </div>
 
-          {/* The five prints, fanned around the centre of the stage. */}
-          <div className="absolute inset-x-0 top-[var(--fan-y)] h-0">
-            {frames.map((frame, index) => (
-              <HeroFrame
-                key={frame.src}
-                frame={frame}
-                slot={slotOf(order, index)}
-                restSlot={slotOf(initialOrder(frames.length), index)}
-                priority={index === front}
-                onSelect={() => select(index)}
-              />
-            ))}
+          <div className="hero-fan relative min-h-0 flex-1 max-md:[container-type:size] md:absolute md:inset-0">
+            <HeroFanSet />
+
+            {/* Studio registration marks around the fan (wide screens). */}
+            <div
+              aria-hidden
+              className="hero-marks pointer-events-none absolute top-[var(--fan-y)] left-1/2 hidden h-[calc(var(--frame-w)*2)] w-[calc(var(--frame-w)*3.9)] -translate-x-1/2 -translate-y-1/2 lg:block"
+            >
+              {[
+                "top-0 left-0",
+                "top-0 right-0",
+                "bottom-0 left-0",
+                "bottom-0 right-0",
+              ].map((corner) => (
+                <span
+                  key={corner}
+                  className={`hero-mark absolute ${corner} size-3`}
+                />
+              ))}
+            </div>
+
+            {/* The five prints, fanned around the centre of the fan box. */}
+            <div className="absolute inset-x-0 top-[var(--fan-y)] h-0">
+              {frames.map((frame, index) => (
+                <HeroFrame
+                  key={frame.src}
+                  frame={frame}
+                  slot={slotOf(order, index)}
+                  restSlot={slotOf(initialOrder(frames.length), index)}
+                  priority={index === front}
+                  onSelect={() => select(index)}
+                />
+              ))}
+            </div>
           </div>
 
           <HeroEdit
@@ -285,19 +307,10 @@ export function Hero() {
             onSelect={select}
           />
 
-          {/* Copy: headline bottom-left, lede and actions bottom-right on wide screens; on phones the
-              headline sits up top and the actions along the bottom, around the prints. */}
-          <div className="hero-copy">
-            <div className="hero-intro absolute top-[5.25rem] left-[var(--es-gutter)] z-[60] max-w-[15rem] sm:top-14 md:top-auto md:bottom-8 md:max-w-[19rem] lg:bottom-10">
-              <h1
-                id="hero-title"
-                className="m-0 font-heading text-[clamp(1.8rem,1rem+2vw,3.2rem)] leading-[1.02] tracking-[-0.03em] text-night-ink [&_em]:text-current"
-              >
-                {emphasis(hero.title)}
-              </h1>
-            </div>
-
-            <div className="hero-intro absolute right-[var(--es-gutter)] bottom-5 left-[var(--es-gutter)] z-[60] flex items-end justify-between gap-6 md:left-auto md:bottom-8 md:max-w-[22rem] md:flex-col md:items-end lg:bottom-10 lg:max-w-[16rem]">
+          {/* Actions: along the bottom on phones (the margin above leaves room for the resting
+              wordmark), lede and actions bottom-right on wide screens. */}
+          <div className="hero-copy relative z-[60] mt-[calc(var(--word-size)*1.2+var(--word-gap)*2)] px-[var(--es-gutter)] pb-[var(--copy-pb)] md:absolute md:right-[var(--es-gutter)] md:bottom-8 md:mt-0 md:px-0 md:pb-0 lg:bottom-10">
+            <div className="hero-intro flex items-end justify-between gap-6 md:max-w-[22rem] md:flex-col md:items-end lg:max-w-[16rem]">
               <p className="m-0 hidden text-right text-[0.92rem] leading-relaxed font-light text-night-ink/75 lg:block">
                 {hero.lede}
               </p>

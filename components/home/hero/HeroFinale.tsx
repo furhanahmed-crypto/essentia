@@ -88,7 +88,8 @@ export function HeroFinale({ frames, kicker, primary, secondary, facts, cue }: H
         </a>
       </div>
 
-      <div className="hero-finale-foot absolute inset-x-0 bottom-0 px-[var(--es-gutter)] pb-[clamp(1rem,3svh,2rem)]">
+      {/* Short phones have no room below the actions for the cue, so it gives way to them. */}
+      <div className="hero-finale-foot absolute inset-x-0 bottom-0 px-[var(--es-gutter)] pb-[clamp(1rem,3svh,2rem)] max-md:[@media(max-height:760px)]:hidden">
         <div className="mx-auto grid max-w-[1320px] items-end gap-6 border-t border-night-ink/15 pt-4 sm:grid-cols-[1fr_auto_1fr]">
           <dl className="m-0 hidden gap-10 sm:flex">
             {facts.map((fact) => (

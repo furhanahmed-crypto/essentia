@@ -10,7 +10,7 @@ export function HeroWordmark({ word, className }: { word: string; className?: st
   return (
     <p
       aria-hidden
-      style={{ fontSize: "min(0.6rem + 6vw, 8.5svh)" }}
+      style={{ fontSize: "var(--word-size, min(0.6rem + 6vw, 8.5svh))" }}
       className={cn("hero-wordmark m-0 flex type-mega leading-none whitespace-nowrap select-none", className)}
     >
       {word
