@@ -6,15 +6,13 @@ import { BRAND } from "@/constants/brand";
 import content from "@/constants/contact/content.json";
 import { WA } from "@/constants/whatsapp";
 
-const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Essentia The Salon Lounge, ${BRAND.addressLine}`)}`;
-
 // The practical details set as type: the phone number at headline size, then email, address and
 // hours in ruled rows, with the two direct actions underneath.
 export function ContactDetails() {
   const { details } = content;
   const rows = [
     ...(BRAND.email ? [{ label: details.emailLabel, value: BRAND.email, href: BRAND.emailHref }] : []),
-    { label: details.addressLabel, value: BRAND.addressLine, href: DIRECTIONS, external: true, action: details.directions },
+    { label: details.addressLabel, value: BRAND.addressLine, href: BRAND.mapsUrl, external: true, action: details.directions },
     { label: details.hoursLabel, value: BRAND.hoursLine },
   ];
 
@@ -38,14 +36,14 @@ export function ContactDetails() {
           <div key={row.label} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
             <dt className="type-label text-ink/60">{row.label}</dt>
             <dd className="m-0 text-ink">
-              {row.href && !row.action ? (
+              {row.href ? (
                 <a href={row.href} className="link-draw break-words" {...(row.external ? { target: "_blank", rel: "noopener" } : {})}>
                   {row.value}
                 </a>
               ) : (
                 row.value
               )}
-              {row.action ? (
+              {row.action && row.href ? (
                 <a href={row.href} target="_blank" rel="noopener" className="mt-1 block type-label text-accent-deep">
                   {row.action} ↗
                 </a>

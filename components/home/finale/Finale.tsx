@@ -7,8 +7,6 @@ import home from "@/constants/home/content.json";
 import { WA } from "@/constants/whatsapp";
 import { useMagnetic } from "@/hooks/useMagnetic";
 
-const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Essentia The Salon Lounge, ${BRAND.addressLine}`)}`;
-
 /**
  * Home closing band: sage melting into the night footer, "Leave glowing." at full width, and a
  * large round WhatsApp button that leans toward the cursor on desktop.
@@ -17,7 +15,7 @@ export function Finale() {
   const { finale, visit } = home;
   const { area, target } = useMagnetic<HTMLElement, HTMLAnchorElement>(0.3);
   const details = [
-    { term: "Find us", value: BRAND.addressLine, href: DIRECTIONS },
+    { term: "Find us", value: BRAND.addressLine, href: BRAND.mapsUrl, external: true },
     { term: "Hours", value: BRAND.hoursLine },
     { term: "Call", value: BRAND.phone, href: BRAND.phoneHref },
   ];

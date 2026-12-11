@@ -77,7 +77,9 @@ export function SiteFooter() {
           <div className="lg:col-span-3">
             <Column title="The lounge">
               <address className="grid gap-2.5 text-night-ink/85 not-italic">
-                <span>{BRAND.addressLine}</span>
+                <a className={link} href={BRAND.mapsUrl} target="_blank" rel="noopener">
+                  {BRAND.addressLine}
+                </a>
                 <span>{BRAND.hoursLine}</span>
                 <a className={link} href={BRAND.phoneHref}>
                   {BRAND.phone}

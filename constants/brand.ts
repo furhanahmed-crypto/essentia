@@ -18,6 +18,8 @@ export const BRAND = {
   hoursLine: brand.hoursLine,
   address: brand.address,
   addressLine: brand.addressLine,
+  /** Google Business / Maps listing for the Attapur lounge — use for every address link. */
+  mapsUrl: brand.mapsUrl,
   presence: brand.addressLine,
   locationsNote: brand.positioning,
   headOperations: brand.addressLine,

@@ -7,13 +7,11 @@ import home from "@/constants/home/content.json";
 import { whatsappLink, whatsappMessageFor } from "@/constants/whatsapp";
 import { emphasis } from "@/utils/emphasis";
 
-const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Essentia The Salon Lounge, ${BRAND.addressLine}`)}`;
-
 // Closing band on solid night — readable type, no stretched photo background.
 export function VisitBand({ pathname }: { pathname: string }) {
   const { visit } = home;
   const details = [
-    { term: "Address", value: BRAND.addressLine, href: DIRECTIONS, external: true },
+    { term: "Address", value: BRAND.addressLine, href: BRAND.mapsUrl, external: true },
     { term: "Hours", value: BRAND.hoursLine },
     { term: "Call", value: BRAND.phone, href: BRAND.phoneHref },
   ];
