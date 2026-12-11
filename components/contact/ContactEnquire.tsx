@@ -14,7 +14,7 @@ export function ContactEnquire() {
         {enquire.title}
       </h2>
       <p className="mt-6 mb-0 max-w-md text-text">{enquire.lede}</p>
-      <div className="mt-10">
+      <div className="mt-10" data-ga-lead="enquiry">
         <Cta href={WA.contact} variant="sage" external icon={<Icon icon={faWhatsapp} className="text-base" />}>
           {enquire.cta}
         </Cta>

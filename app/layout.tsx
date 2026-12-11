@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Caveat, Manrope } from "next/font/google";
 import { env } from "@/config/env";
 import { BRAND } from "@/constants/brand";
+import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
+import { LeadTracking } from "@/components/layout/LeadTracking";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -63,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <GoogleAnalytics />
+        <LeadTracking />
       </body>
     </html>
   );

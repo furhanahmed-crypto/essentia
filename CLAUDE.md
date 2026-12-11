@@ -13,4 +13,4 @@ Marketing site for Essentia — The Salon Lounge (Attapur). Engineering patterns
 
 ## Docs
 
-See `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/TASKS.md`.
+See `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/TASKS.md`, `docs/DEPLOY.md` (domain, hosting, going live).

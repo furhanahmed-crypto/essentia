@@ -88,9 +88,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <a href={BRAND.phoneHref} className="font-heading text-2xl">
             {BRAND.phone}
           </a>
-          <a href={BRAND.emailHref} className="text-text">
-            {BRAND.email}
-          </a>
+          {BRAND.email ? (
+            <a href={BRAND.emailHref} className="text-text">
+              {BRAND.email}
+            </a>
+          ) : null}
           <a href={WA.home} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-2 type-label text-ink">
             <Icon icon={faWhatsapp} className="text-base text-whatsapp" /> WhatsApp the lounge
           </a>

@@ -1,6 +1,6 @@
 import { BRAND } from "@/constants/brand";
+import { assetUrl, pageUrl } from "@/utils/siteUrl";
 
-const absolute = (path: string) => new URL(path, BRAND.url).toString();
 const SAME_AS = Object.values(BRAND.socials).filter(Boolean);
 const ORG_ID = `${BRAND.url}/#organization`;
 
@@ -24,10 +24,9 @@ export const organizationData = () => ({
   name: BRAND.fullName,
   alternateName: [BRAND.name, "Essentia Salon Lounge"],
   url: BRAND.url,
-  logo: absolute(BRAND.logoMark),
-  image: absolute(BRAND.shareImage),
+  logo: assetUrl(BRAND.logoMark),
+  image: assetUrl(BRAND.shareImage),
   telephone: "+919644383838",
-  email: BRAND.email,
   address: ADDRESSES,
   areaServed: AREA_SERVED,
   sameAs: SAME_AS,
@@ -40,7 +39,7 @@ export const websiteData = () => ({
   "@type": "WebSite",
   name: BRAND.fullName,
   alternateName: [BRAND.name],
-  url: `${BRAND.url}/`,
+  url: pageUrl("/"),
   publisher: { "@id": ORG_ID },
 });
 
@@ -59,7 +58,7 @@ export const serviceData = (name: string, description: string, path: string) => 
   "@type": "Service",
   name,
   description,
-  url: absolute(path),
+  url: pageUrl(path),
   provider: { "@id": ORG_ID },
   areaServed: AREA_SERVED,
 });
@@ -73,6 +72,6 @@ export const breadcrumbData = (crumbs: Crumb[]) => ({
     "@type": "ListItem",
     position: index + 1,
     name: crumb.name,
-    item: absolute(crumb.path),
+    item: pageUrl(crumb.path),
   })),
 });

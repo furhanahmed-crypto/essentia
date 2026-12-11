@@ -11,8 +11,9 @@ export const BRAND = {
   locale: brand.locale,
   phone: brand.phone,
   phoneHref: brand.phoneHref,
+  /** Empty until the client confirms a working inbox; every email link hides while it is empty. */
   email: brand.email,
-  emailHref: brand.emailHref,
+  emailHref: brand.email ? `mailto:${brand.email}` : "",
   whatsapp: brand.whatsapp,
   hoursLine: brand.hoursLine,
   address: brand.address,

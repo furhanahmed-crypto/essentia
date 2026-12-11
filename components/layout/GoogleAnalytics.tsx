@@ -5,7 +5,7 @@ import { env } from "@/config/env";
 // injects text into the inline script.
 const MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,20}$/;
 
-// GA4 on every public page, once GA_MEASUREMENT_ID is set. Page views only: no health details
+// GA4 on every page (measurement ID from config/env). Page views only here: no health details
 // or personal data are sent (CLAUDE.md). Loads after the page is interactive, so it never slows
 // the first screen.
 export function GoogleAnalytics() {

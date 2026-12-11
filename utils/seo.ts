@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/constants/brand";
+import { pageUrl } from "@/utils/siteUrl";
 
 type PageSeo = {
   /** The full title tag, as the brief gives it (under about 60 characters). */
@@ -15,15 +16,16 @@ type PageSeo = {
 // Title, description, self-referencing canonical and the share preview (Open Graph, 1200×630)
 // for one page, so every page has all four (brief §4, §6.2, §6.5).
 export function pageMetadata({ title, description, path, noindex = false }: PageSeo): Metadata {
+  const url = pageUrl(path);
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       siteName: BRAND.name,
       locale: BRAND.locale,
-      url: path,
+      url,
       title,
       description,
       images: [{ url: BRAND.shareImage, width: 1200, height: 630, alt: BRAND.shareImageAlt }],

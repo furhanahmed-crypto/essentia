@@ -13,7 +13,7 @@ const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
 export function ContactDetails() {
   const { details } = content;
   const rows = [
-    { label: details.emailLabel, value: BRAND.email, href: BRAND.emailHref },
+    ...(BRAND.email ? [{ label: details.emailLabel, value: BRAND.email, href: BRAND.emailHref }] : []),
     { label: details.addressLabel, value: BRAND.addressLine, href: DIRECTIONS, external: true, action: details.directions },
     { label: details.hoursLabel, value: BRAND.hoursLine },
   ];

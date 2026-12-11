@@ -30,3 +30,7 @@ Pages are React Server Components. They import JSON from `constants/` and compos
 ## Services
 
 `constants/services/services.json` drives `/services` and `/services/[slug]` via `generateStaticParams`; read it through `constants/services/index.ts` (`SERVICES`, `findService`, `treatmentCount`). Packages live in `constants/packages/packages.json` with no price fields, read through `constants/packages/index.ts`.
+
+## Deploy
+
+Static export (`out/`) served by a Cloudflare Worker with static assets; domain registered at BigRock, DNS on Cloudflare. See `docs/DEPLOY.md`.

@@ -82,9 +82,11 @@ export function SiteFooter() {
                 <a className={link} href={BRAND.phoneHref}>
                   {BRAND.phone}
                 </a>
-                <a className={`${link} break-all`} href={BRAND.emailHref}>
-                  {BRAND.email}
-                </a>
+                {BRAND.email ? (
+                  <a className={`${link} break-all`} href={BRAND.emailHref}>
+                    {BRAND.email}
+                  </a>
+                ) : null}
               </address>
             </Column>
           </div>
