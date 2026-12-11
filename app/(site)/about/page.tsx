@@ -4,13 +4,12 @@ import { AboutStory } from "@/components/about/AboutStory";
 import { PageHero } from "@/components/layout/PageHero";
 import { VisitBand } from "@/components/shared/VisitBand";
 import content from "@/constants/about/content.json";
-import { BRAND } from "@/constants/brand";
 import { ROUTES } from "@/constants/routes";
 import { pageMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: `About | ${BRAND.name}`,
-  description: content.hero.lede,
+  title: content.seo.title,
+  description: content.seo.description,
   path: ROUTES.about,
 });
 

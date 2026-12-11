@@ -2,8 +2,8 @@
   "hero": {
     "crumb": "About",
     "label": "About · The Salon Lounge",
-    "title": "A lounge built for *considered* care.",
-    "lede": "Essentia — The Salon Lounge is a premium unisex salon in Attapur, Hyderabad, bringing hair, skin, grooming, nails and makeup together in one calm, well-lit space.",
+    "title": "About Essentia – The Salon Lounge, Attapur",
+    "lede": "Essentia – The Salon Lounge at Pillar No. 160, Attapur brings hair, skin, grooming, nails and makeup for women and men under one calm, premium roof.",
     "image": "/images/atmosphere/wash.jpg",
     "imageAlt": "Guest relaxing at the backwash while a stylist rinses her hair",
     "imagePosition": "50% 40%"
@@ -30,5 +30,9 @@
       "Signature packages for bridal and groom journeys",
       "A calm Attapur address that is easy to find"
     ]
+  },
+  "seo": {
+    "title": "About Essentia | Premium Unisex Salon in Attapur, Hyderabad",
+    "description": "Essentia – The Salon Lounge at Pillar No. 160, Attapur brings hair, skin, grooming, nails and makeup for women and men under one calm, premium roof."
   }
 }

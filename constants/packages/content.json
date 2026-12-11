@@ -1,8 +1,8 @@
 {
-  "seoTitle": "Packages | Essentia — The Salon Lounge",
+  "seoTitle": "Pre-Bridal & Groom Packages in Attapur, Hyderabad | Essentia",
   "label": "Packages · Curated sets",
-  "title": "Packages, *without* the guesswork.",
-  "lead": "Female and male grooming sets, plus pre-bridal and groom journeys. Inclusions are listed below — ask us for current pricing.",
+  "title": "Pre-Bridal, Groom & Grooming Packages",
+  "lead": "Classic, Premium and Signature pre-bridal packages, groom packages and grooming sets for women and men at Essentia salon, Attapur, Hyderabad.",
   "everyday": {
     "label": "Everyday sets",
     "title": "Polish, *bundled*.",
@@ -11,8 +11,16 @@
   "occasion": {
     "label": "Occasion rituals",
     "images": {
-      "pre-bridal": { "src": "/images/rituals/bride.jpg", "alt": "Bride in red and gold bridal wear with jewellery and henna", "position": "50% 30%" },
-      "groom": { "src": "/images/rituals/groom.jpg", "alt": "Groom in an ivory sherwani and turban at his wedding", "position": "50% 25%" }
+      "pre-bridal": {
+        "src": "/images/rituals/bride.jpg",
+        "alt": "Bride in red and gold bridal wear with jewellery and henna",
+        "position": "50% 30%"
+      },
+      "groom": {
+        "src": "/images/rituals/groom.jpg",
+        "alt": "Groom in an ivory sherwani and turban at his wedding",
+        "position": "50% 25%"
+      }
     }
   }
 }

@@ -7,6 +7,8 @@ export type ServiceGroup = {
 export type ServiceCategory = {
   slug: string;
   name: string;
+  /** Visible H1 on the chapter page (SEO heading). */
+  heading: string;
   short: string;
   summary: string;
   about: string;

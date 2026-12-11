@@ -45,7 +45,8 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={serviceData(service.name, service.seoDescription ?? service.summary, servicePath(service.slug))} />
       <PageHero
         label={`${copy.label} ${indexOf(position + 1)} of ${indexOf(SERVICES.length)}`}
-        title={service.name}
+        title={service.heading}
+        crumb={service.name}
         lede={service.summary}
         path={servicePath(service.slug)}
         parent={{ name: "Services", path: ROUTES.services }}

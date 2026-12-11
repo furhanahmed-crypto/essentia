@@ -33,7 +33,7 @@ export function Notes() {
       <div className="shell grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="relative mx-auto w-full max-w-sm pr-10 pb-12 lg:col-span-5 lg:max-w-none">
           <div className="absolute right-0 bottom-0 aspect-[3/4] w-[42%] overflow-hidden opacity-60">
-            <Image key={upcoming.image} src={upcoming.image} alt="" fill sizes="200px" className="object-cover animate-in fade-in-0 duration-700" />
+            <Image key={upcoming.image} src={upcoming.image} alt={upcoming.imageAlt} fill sizes="200px" className="object-cover animate-in fade-in-0 duration-700" />
           </div>
           <div className="relative aspect-[4/5] overflow-hidden">
             {notes.map((item, index) => (

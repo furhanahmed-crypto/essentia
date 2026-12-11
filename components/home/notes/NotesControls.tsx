@@ -42,7 +42,7 @@ export function NotesControls({ notes, active, onSelect }: NotesControlsProps) {
                 index === active ? "scale-110 opacity-100 ring-2 ring-em" : "opacity-45 hover:opacity-80",
               )}
             >
-              <Image src={note.image} alt="" fill sizes="44px" className="object-cover" />
+              <Image src={note.image} alt={note.imageAlt || `${note.name} — guest note at Essentia Attapur`} fill sizes="44px" className="object-cover" />
             </button>
           </li>
         ))}

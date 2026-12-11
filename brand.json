@@ -3,7 +3,7 @@
   "fullName": "Essentia — The Salon Lounge",
   "tagline": "We Don't Do Average, We Do Awesome!",
   "positioning": "Premium Unisex Salon",
-  "description": "Essentia — The Salon Lounge is a premium unisex salon in Attapur offering hair, skin care, grooming, nails, makeup and signature packages.",
+  "description": "Premium unisex salon in Attapur, Hyderabad for haircuts, colour, smoothing, facials, Hydrafacial, nails, bridal makeup and groom packages. Book on WhatsApp.",
   "url": "https://essentiasalonlounge.com",
   "locale": "en_IN",
   "phone": "+91 9644 38 38 38",
@@ -12,15 +12,30 @@
   "whatsapp": "https://wa.me/919644383838?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Essentia%20services.",
   "hoursLine": "Mon–Sun · By appointment",
   "address": {
-    "street": "Pillar No. 160, Attapur",
-    "locality": "Hyderabad",
+    "street": "2nd Floor, Plot No. 268, Survey No. 369, 267/Part, Pillar No. 160, Rajendra Nagar Road",
+    "locality": "Attapur, Hyderabad",
     "region": "Telangana",
+    "postalCode": "500048",
     "country": "India"
   },
   "addressLine": "Pillar No. 160, Attapur, Hyderabad",
+  "addressFull": "2nd Floor, Plot No. 268, Survey No. 369, 267/Part, Pillar No. 160, Rajendra Nagar Road, Attapur, Hyderabad, Telangana 500048",
+  "geo": {
+    "latitude": 17.359533,
+    "longitude": 78.425966
+  },
+  "openingHours": {
+    "weekday": { "opens": "10:00", "closes": "21:00" },
+    "weekend": { "opens": "09:00", "closes": "21:00" }
+  },
+  "areaServed": ["Attapur", "Rajendranagar", "Mehdipatnam", "Upparpally", "Hyderguda", "Hyderabad"],
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Essentia%20The%20Salon%20Lounge%2C%20Pillar%20No.%20160%2C%20Attapur%2C%20Hyderabad",
+  "mapsEmbedUrl": "https://www.google.com/maps?q=17.359533,78.425966&z=17&output=embed",
   "socials": {
-    "instagram": "https://www.instagram.com/essentiasalonlounge/"
+    "instagram": "https://www.instagram.com/essentiasalonlounge/",
+    "facebook": "https://www.facebook.com/essentiasalonlounge",
+    "youtube": "https://www.youtube.com/@essentiasalonlounge",
+    "twitter": "https://twitter.com/essentia_salon"
   },
   "logo": "/images/logo/logo-horizontal-dark.png",
   "logoLight": "/images/logo/logo-horizontal.png",

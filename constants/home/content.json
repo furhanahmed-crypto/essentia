@@ -78,7 +78,8 @@
         }
       ],
       "cue": "Into the lounge"
-    }
+    },
+    "heading": "Premium Unisex Salon in Attapur, Hyderabad"
   },
   "story": {
     "label": "The lounge",
@@ -416,5 +417,10 @@
       "glowing."
     ],
     "lede": "Message the lounge and we'll find a time that suits you — seven days a week, by appointment."
+  },
+  "location": {
+    "label": "Find us",
+    "title": "A calm Attapur address.",
+    "text": "Essentia – The Salon Lounge is on the 2nd Floor, Plot No. 268, Survey No. 369, 267/Part, Pillar No. 160, Rajendra Nagar Road, Attapur, Hyderabad, Telangana 500048. Guests visit us from Attapur, Rajendranagar, Mehdipatnam, Upparpally, Hyderguda and nearby Hyderabad."
   }
 }

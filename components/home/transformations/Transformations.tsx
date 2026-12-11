@@ -51,7 +51,7 @@ export function Transformations({ tone = "ivory", id = "transformations-title" }
                       index === active ? "opacity-100 outline-ink" : "opacity-55 outline-transparent hover:opacity-90",
                     )}
                   >
-                    <Image src={pair.after} alt="" fill sizes="64px" className="object-cover" />
+                    <Image src={pair.after} alt={pair.afterAlt || "Smoothing hair treatment result at Essentia salon Attapur"} fill sizes="64px" className="object-cover" />
                   </button>
                 </li>
               ))}

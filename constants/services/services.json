@@ -9,8 +9,8 @@
     "image_secondary": "/images/finishes/hair-layered-cut.jpg",
     "imageAlt": "Long hair blow-dried to a glossy finish in an Essentia styling chair",
     "imageSecondaryAlt": "Soft layered cut finished at Essentia",
-    "seoTitle": "Hair Services | Essentia — The Salon Lounge",
-    "seoDescription": "Women’s and men’s haircuts, colour, styling, spa and advanced treatments at Essentia — The Salon Lounge, Attapur.",
+    "seoTitle": "Hair Salon in Attapur – Haircut, Colour & Smoothing | Essentia",
+    "seoDescription": "Women's and men's haircuts, hair colour, smoothing, hair spa and advanced treatments with L'Oréal, Nashi and Olaplex at Essentia, Attapur, Hyderabad.",
     "groups": [
       {
         "title": "Women — Hair Cut",
@@ -120,7 +120,8 @@
           "Head Massage With Wash"
         ]
       }
-    ]
+    ],
+    "heading": "Hair Salon in Attapur"
   },
   {
     "slug": "skin-care",
@@ -132,8 +133,8 @@
     "image_secondary": "/images/finishes/skin-mens-facial.jpg",
     "imageAlt": "Therapist brushing a nourishing mask onto a guest's face",
     "imageSecondaryAlt": "Male guest during a facial at Essentia",
-    "seoTitle": "Skin Care & Facials | Essentia — The Salon Lounge",
-    "seoDescription": "Skeyndor facials, Hydrafacial, glow treatments and cleanups at Essentia — The Salon Lounge, Attapur.",
+    "seoTitle": "Facials & Hydrafacial in Attapur, Hyderabad | Essentia Salon",
+    "seoDescription": "Skeyndor facials, Hydrafacial, glow treatments and clean-ups for women and men at Essentia – The Salon Lounge, Pillar No. 160, Attapur.",
     "groups": [
       {
         "title": "Skeyndor",
@@ -174,7 +175,8 @@
           "Essentia Signature Glow Cleanup"
         ]
       }
-    ]
+    ],
+    "heading": "Facials & Skin Care in Attapur"
   },
   {
     "slug": "grooming",
@@ -186,8 +188,8 @@
     "image_secondary": "/images/services/grooming-threading.jpg",
     "imageAlt": "Barber trimming a full beard with scissors",
     "imageSecondaryAlt": "Eyebrow shaping with thread",
-    "seoTitle": "Grooming Services | Essentia — The Salon Lounge",
-    "seoDescription": "D-Tan, waxing, threading, polishing and add-ons at Essentia — The Salon Lounge, Attapur.",
+    "seoTitle": "Waxing, Threading & D-Tan in Attapur | Essentia Salon Lounge",
+    "seoDescription": "Waxing, threading, D-Tan, body polishing and grooming add-ons for women and men at Essentia, a premium unisex salon in Attapur, Hyderabad.",
     "groups": [
       {
         "title": "D-Tan",
@@ -269,7 +271,8 @@
           "Nose Piercing"
         ]
       }
-    ]
+    ],
+    "heading": "Grooming Services in Attapur"
   },
   {
     "slug": "nail",
@@ -281,8 +284,8 @@
     "image_secondary": "/images/finishes/nails-art-finish.jpg",
     "imageAlt": "Glossy manicure with glitter accents finished at Essentia",
     "imageSecondaryAlt": "Nail art with fine gold detailing",
-    "seoTitle": "Nail Services | Essentia — The Salon Lounge",
-    "seoDescription": "Gel polish, nail art and extensions at Essentia — The Salon Lounge, Attapur.",
+    "seoTitle": "Nail Salon in Attapur – Gel Polish, Nail Art & Extensions",
+    "seoDescription": "Gel polish, nail art and nail extensions at Essentia – The Salon Lounge, Attapur, Hyderabad. Book your nail appointment on WhatsApp.",
     "groups": [
       {
         "title": "Nail Care",
@@ -314,7 +317,8 @@
           "Gel Overlay (Per Hand)"
         ]
       }
-    ]
+    ],
+    "heading": "Nail Salon in Attapur"
   },
   {
     "slug": "makeup",
@@ -326,8 +330,8 @@
     "image_secondary": "/images/services/makeup-bridal.jpg",
     "imageAlt": "Makeup artist applying blush to a smiling guest",
     "imageSecondaryAlt": "Bride in red with detailed bridal makeup and gold jewellery",
-    "seoTitle": "Makeup Services | Essentia — The Salon Lounge",
-    "seoDescription": "Bridal, party and groom makeup with hair styling at Essentia — The Salon Lounge, Attapur.",
+    "seoTitle": "Bridal & Party Makeup in Attapur, Hyderabad | Essentia",
+    "seoDescription": "Bridal, party and groom makeup with hair styling at Essentia, Attapur. Pre-bridal packages also available. Enquire on WhatsApp +91 96443 83838.",
     "groups": [
       {
         "title": "Make-Up",
@@ -343,6 +347,7 @@
           "Groom Makeup"
         ]
       }
-    ]
+    ],
+    "heading": "Bridal & Party Makeup in Attapur"
   }
 ]

@@ -253,10 +253,13 @@ export function Hero() {
             <div className="hero-intro max-w-[20rem] md:max-w-[19rem]">
               <h1
                 id="hero-title"
-                className="m-0 font-heading text-[clamp(1.5rem,1rem+2vw,3.2rem)] leading-[1.02] tracking-[-0.03em] text-night-ink md:text-[clamp(1.8rem,1rem+2vw,3.2rem)] [&_em]:text-current"
+                className="m-0 font-heading text-[clamp(1.5rem,1rem+2vw,3.2rem)] leading-[1.02] tracking-[-0.03em] text-night-ink md:text-[clamp(1.8rem,1rem+2vw,3.2rem)]"
               >
-                {emphasis(hero.title)}
+                {hero.heading}
               </h1>
+              <p className="mt-3 mb-0 max-w-[18rem] font-heading text-[clamp(1.05rem,0.85rem+0.7vw,1.45rem)] leading-snug text-night-ink/80 italic [&_em]:text-current">
+                {emphasis(hero.title)}
+              </p>
             </div>
           </div>
 

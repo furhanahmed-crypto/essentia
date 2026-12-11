@@ -78,7 +78,7 @@ export function ServiceTabs({ services, active, onSelect, variant, panelId }: Se
             ) : (
               <>
                 <span className={cn("relative block aspect-[3/4] overflow-hidden transition-opacity", selected ? "opacity-100" : "opacity-55")}>
-                  <Image src={service.image} alt="" fill sizes="144px" className="object-cover" />
+                  <Image src={service.image} alt={service.imageAlt} fill sizes="144px" className="object-cover" />
                 </span>
                 <span className={cn("mt-3 block font-heading text-xl", selected ? "text-night-ink" : "text-night-ink/70")}>
                   {service.name}

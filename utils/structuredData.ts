@@ -4,34 +4,49 @@ import { assetUrl, pageUrl } from "@/utils/siteUrl";
 const SAME_AS = Object.values(BRAND.socials).filter(Boolean);
 const ORG_ID = `${BRAND.url}/#organization`;
 
-const AREA_SERVED = [
-  { "@type": "City", name: "Hyderabad" },
-  { "@type": "AdministrativeArea", name: "Telangana" },
-];
-
-const ADDRESSES = BRAND.addresses.map(({ street, locality, region }) => ({
-  "@type": "PostalAddress",
-  streetAddress: street,
-  addressLocality: locality,
-  addressRegion: region,
+const ADDRESS = {
+  "@type": "PostalAddress" as const,
+  streetAddress: BRAND.address.street,
+  addressLocality: BRAND.address.locality,
+  addressRegion: BRAND.address.region,
+  postalCode: BRAND.address.postalCode,
   addressCountry: "IN",
-}));
+};
+
+const OPENING_HOURS = [
+  {
+    "@type": "OpeningHoursSpecification" as const,
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: BRAND.openingHours.weekday.opens,
+    closes: BRAND.openingHours.weekday.closes,
+  },
+  {
+    "@type": "OpeningHoursSpecification" as const,
+    dayOfWeek: ["Saturday", "Sunday"],
+    opens: BRAND.openingHours.weekend.opens,
+    closes: BRAND.openingHours.weekend.closes,
+  },
+];
 
 export const organizationData = () => ({
   "@context": "https://schema.org",
   "@type": "BeautySalon",
   "@id": ORG_ID,
-  name: BRAND.fullName,
+  name: "Essentia – The Salon Lounge",
   alternateName: [BRAND.name, "Essentia Salon Lounge"],
-  url: BRAND.url,
+  url: pageUrl("/"),
   logo: assetUrl(BRAND.logoMark),
   image: assetUrl(BRAND.shareImage),
   telephone: "+919644383838",
-  address: ADDRESSES,
-  areaServed: AREA_SERVED,
+  address: ADDRESS,
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: BRAND.geo.latitude,
+    longitude: BRAND.geo.longitude,
+  },
+  openingHoursSpecification: OPENING_HOURS,
+  areaServed: [...BRAND.areaServed],
   sameAs: SAME_AS,
-  openingHours: "Mo-Su",
-  description: BRAND.description,
 });
 
 export const websiteData = () => ({
@@ -60,7 +75,7 @@ export const serviceData = (name: string, description: string, path: string) => 
   description,
   url: pageUrl(path),
   provider: { "@id": ORG_ID },
-  areaServed: AREA_SERVED,
+  areaServed: [...BRAND.areaServed],
 });
 
 export type Crumb = { name: string; path: string };

@@ -46,7 +46,7 @@ export function NextChapters({ items, label, title }: NextChaptersProps) {
                   />
                 </span>
                 <span className="arch relative block aspect-[3/4] w-24 shrink-0 bg-mist">
-                  <Image src={service.image} alt="" fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={service.image} alt={service.imageAlt} fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 </span>
               </Link>
             </Appear>

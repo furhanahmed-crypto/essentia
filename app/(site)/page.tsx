@@ -11,6 +11,8 @@ import { Occasions } from "@/components/home/occasions/Occasions";
 import { ServiceStage } from "@/components/home/services/ServiceStage";
 import { Story } from "@/components/home/story/Story";
 import { Transformations } from "@/components/home/transformations/Transformations";
+import { Band } from "@/components/shared/editorial/Band";
+import { LocationNote } from "@/components/shared/LocationNote";
 import home from "@/constants/home/content.json";
 import { BRAND } from "@/constants/brand";
 import { ROUTES } from "@/constants/routes";
@@ -18,7 +20,7 @@ import { faqData, websiteData } from "@/utils/structuredData";
 import { pageMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${BRAND.fullName} | Premium Unisex Salon`,
+  title: "Unisex Salon in Attapur, Hyderabad | Essentia Salon Lounge",
   description: BRAND.description,
   path: ROUTES.home,
 });
@@ -38,6 +40,9 @@ export default function HomePage() {
       <Journey />
       <Notes />
       <Faq />
+      <Band tone="cream" className="py-16 md:py-20">
+        <LocationNote label={home.location.label} text={home.location.text} />
+      </Band>
       <Finale />
     </>
   );

@@ -31,7 +31,7 @@ type EmptyStateProps = {
 export function EmptyState({ image, title, description, action, size = "md", className }: EmptyStateProps) {
   return (
     <div role="status" className={cn("flex flex-col items-center justify-center text-center", size === "sm" ? "gap-2 py-6" : "gap-3 py-10", className)}>
-      <Image src={EMPTY_STATE_IMAGES[image]} alt="" width={320} height={320} className={cn("h-auto", size === "sm" ? "w-24" : "w-32 sm:w-36")} />
+      <Image src={EMPTY_STATE_IMAGES[image]} alt={title} width={320} height={320} className={cn("h-auto", size === "sm" ? "w-24" : "w-32 sm:w-36")} />
       <p className="m-0 font-heading text-base font-bold text-foreground">{title}</p>
       {description ? <p className="m-0 max-w-xs text-sm text-muted-foreground">{description}</p> : null}
       {action ? <div className="mt-1">{action}</div> : null}

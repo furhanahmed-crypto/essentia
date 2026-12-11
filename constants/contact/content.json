@@ -2,8 +2,8 @@
   "hero": {
     "crumb": "Contact",
     "label": "Contact · Visit & enquire",
-    "title": "Say *hello*.",
-    "lede": "Call or WhatsApp — we will help you choose the right service or package and find a time that suits you."
+    "title": "Contact Essentia Salon, Attapur",
+    "lede": "Visit Essentia – The Salon Lounge at Pillar No. 160, Attapur, Hyderabad. Open daily by appointment. Call or WhatsApp +91 96443 83838."
   },
   "details": {
     "label": "The lounge",
@@ -20,5 +20,14 @@
     "lede": "Tell us what you have in mind — a cut, colour, package or a first visit. We reply from the lounge.",
     "cta": "WhatsApp the lounge",
     "note": "No forms on this site. Enquiries open in WhatsApp only."
+  },
+  "seo": {
+    "title": "Contact Essentia Salon, Attapur | Book a Salon Appointment",
+    "description": "Visit Essentia – The Salon Lounge at Pillar No. 160, Attapur, Hyderabad. Open daily by appointment. Call or WhatsApp +91 96443 83838."
+  },
+  "location": {
+    "label": "The address",
+    "text": "Find us on the 2nd Floor, Plot No. 268, Survey No. 369, 267/Part, Pillar No. 160, Rajendra Nagar Road, Attapur, Hyderabad, Telangana 500048 — a landmark stop near Rajendra Nagar Road, serving Attapur, Rajendranagar, Mehdipatnam, Upparpally, Hyderguda and surrounding Hyderabad.",
+    "mapLabel": "Essentia – The Salon Lounge on Google Maps"
   }
 }
