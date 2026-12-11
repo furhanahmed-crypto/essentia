@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "deploy": "rm -rf out .next && next build && wrangler deploy",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
@@ -42,7 +43,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   },
   "packageManager": "bun@1.4.4",
   "ignoreScripts": [

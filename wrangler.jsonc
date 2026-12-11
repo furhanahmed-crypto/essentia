@@ -1,0 +1,20 @@
+// Cloudflare Worker that serves the static export in `out/`. Deploy with `bun run deploy`.
+// See docs/DEPLOY.md for the domain, DNS and redirect setup around it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "summer-frog-3170",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // `/about` -> `/about/`, matching `trailingSlash: true` and the canonical URLs.
+    "html_handling": "auto-trailing-slash",
+    // Unknown URLs get the styled `out/404.html` with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "essentiasalonlounge.com", "custom_domain": true },
+    // Kept attached so www has DNS and a certificate; a Cloudflare Redirect Rule 301s it to the apex.
+    { "pattern": "www.essentiasalonlounge.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}

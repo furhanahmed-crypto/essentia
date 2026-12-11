@@ -9,7 +9,8 @@ How essentiasalonlounge.com is wired up, and how to put a new version live.
 | Live site | https://essentiasalonlounge.com | Canonical address: no `www`, `https`, pages end in `/` |
 | Domain registrar | BigRock | Registration and renewal only. Nameservers point to Cloudflare |
 | DNS, SSL, redirects | Cloudflare (zone `essentiasalonlounge.com`) | All DNS records and redirect rules live here, not in BigRock |
-| Hosting | Cloudflare Workers, static assets only | Worker name: `summer-frog-3170` |
+| Hosting | Cloudflare Workers, static assets only | Worker `summer-frog-3170`, config in `wrangler.jsonc` |
+| Deploy | `bun run deploy` (Wrangler) | Clean build + upload of `out/` |
 | Custom domains on the Worker | `essentiasalonlounge.com`, `www.essentiasalonlounge.com` | Plus `summer-frog-3170.<account>.workers.dev` |
 | Old domain (retired) | `theessentiasalon.com` | Does not resolve. Must not appear in code, canonicals, schema or sitemap |
 | Analytics | Google Analytics 4, `G-BY77SN1QY3` | Default in `config/env.ts`; `NEXT_PUBLIC_GA_ID` overrides |
@@ -21,37 +22,67 @@ The Worker only serves those files, so Cloudflare shows no metrics for it and re
 
 ## Put a new version live
 
-1. Make the change and check it locally:
+Deploys go through Wrangler (Cloudflare's CLI), configured in `wrangler.jsonc` and installed as a
+dev dependency. Do not upload `out/` through the dashboard any more: a dashboard upload skips
+`wrangler.jsonc`, so the 404 page and trailing-slash settings can drift.
+
+First time on a machine:
+
+```bash
+bun install
+```
+
+```bash
+bunx wrangler login
+```
+
+`wrangler login` opens a browser to sign in to the Cloudflare account that owns
+`summer-frog-3170`. `bunx wrangler whoami` shows which account is signed in.
+
+Every release:
+
+1. Check the change:
 
    ```bash
    bun run typecheck && bun run lint
    ```
 
-2. Build the static site:
+2. Build and deploy in one step:
 
    ```bash
-   bun run build
+   bun run deploy
    ```
 
-   This replaces `out/`. Spot-check `out/robots.txt`, `out/sitemap.xml` and a page's
-   `<link rel="canonical">` if SEO code changed.
+   This deletes `out/` and `.next`, runs a clean `next build`, then `wrangler deploy` uploads
+   `out/` to the Worker. It is live when the command prints the deployment ID. Only changed
+   files are uploaded.
 
-3. Upload `out/` to the Worker — pick one:
+3. Check the live site: https://essentiasalonlounge.com, a service page, and
+   https://essentiasalonlounge.com/sitemap.xml.
 
-   **Dashboard (current method).** Cloudflare dashboard → Compute → Workers & Pages →
-   `summer-frog-3170` → **New deployment** (top right) → upload the **contents** of `out/`
-   (the folder holding `index.html`, not a parent folder). It goes live on upload.
+To check the config without deploying: `bun run build && bunx wrangler deploy --dry-run`.
 
-   **Wrangler CLI.** From the project root, logged in with `npx wrangler login`:
+To roll back: `bunx wrangler rollback` (pick a version), or dashboard → Worker → Deployments →
+previous deployment → Rollback.
 
-   ```bash
-   npx wrangler deploy --name summer-frog-3170 --assets ./out --compatibility-date 2026-12-01
-   ```
+### Caching
 
-4. Check the live site: open https://essentiasalonlounge.com, a service page and
-   https://essentiasalonlounge.com/sitemap.xml. Hard-refresh if the old version shows.
+No cache purge is needed after a deploy. JS/CSS under `/_next/static/` have content-hashed names,
+so a new build gets new file names, and the Worker revalidates HTML on each request (ETag).
 
-To roll back: Worker → **Deployments** → pick the previous deployment → **Rollback**.
+### What `wrangler.jsonc` sets
+
+| Key | Value | Why |
+| --- | --- | --- |
+| `name` | `summer-frog-3170` | The existing Worker; changing it creates a new Worker |
+| `assets.directory` | `./out` | The static export |
+| `assets.html_handling` | `auto-trailing-slash` | `/about` → `/about/`, matching the canonicals |
+| `assets.not_found_handling` | `404-page` | Unknown URLs get `out/404.html` with status 404 |
+| `routes` | apex + `www` as custom domains | Keeps both attached; `www` is redirected by a Redirect Rule |
+| `workers_dev` | `true` | Keeps the `*.workers.dev` preview address |
+
+The config is the source of truth: a setting changed only in the dashboard is overwritten on the
+next `bun run deploy`. Change it in `wrangler.jsonc` instead.
 
 ## Redirects
 

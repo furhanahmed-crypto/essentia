@@ -33,4 +33,12 @@ Pages are React Server Components. They import JSON from `constants/` and compos
 
 ## Deploy
 
-Static export (`out/`) served by a Cloudflare Worker with static assets; domain registered at BigRock, DNS on Cloudflare. See `docs/DEPLOY.md`.
+Static export (`out/`) served by the Cloudflare Worker `summer-frog-3170` with static assets, configured in `wrangler.jsonc` and deployed with `bun run deploy` (Wrangler). Domain registered at BigRock, DNS on Cloudflare. See `docs/DEPLOY.md`.
+
+## SEO and analytics
+
+- Site URL: `brand.json` `url` (`https://essentiasalonlounge.com`, no www). Page URLs always end in `/`; build them with `pageUrl()` / `assetUrl()` from `utils/siteUrl.ts`.
+- Per-page canonical, Open Graph and Twitter card: `pageMetadata()` in `utils/seo.ts`.
+- JSON-LD: `utils/structuredData.ts` (no email until the client confirms one).
+- `app/sitemap.ts` (with `lastmod` = build date) and `app/robots.ts`.
+- GA4 and Search Console IDs: defaults in `config/env.ts`; `GoogleAnalytics` and `LeadTracking` (key events `whatsapp_click`, `call_click`, `generate_lead`) mount in `app/layout.tsx`.

@@ -19,6 +19,17 @@ bun run typecheck
 bun run build
 ```
 
+## Deploy
+
+Hosted on Cloudflare Workers (static assets), domain at BigRock, DNS on Cloudflare.
+
+```bash
+bunx wrangler login   # once per machine
+bun run deploy        # clean build + upload out/
+```
+
+Full setup, redirects and rollback: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## Brand
 
 All brand fields live in [`brand.json`](brand.json). Import via `@/constants/brand`.
