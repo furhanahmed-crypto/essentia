@@ -47,3 +47,5 @@ python3 scripts/process-logo.py
 ```
 
 Source files: `assets/brand/logo.png`, `assets/brand/logo-square.png`.
+
+<!-- pair-extraordinaire 2026-12-14T09:03:20Z -->
