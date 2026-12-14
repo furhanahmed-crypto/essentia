@@ -1,6 +1,6 @@
 # Essentia — The Salon Lounge
 
-Static marketing website for a premium unisex salon in Attapur, Hyderabad.
+Static marketing site for a premium unisex salon in Attapur, Hyderabad.
 
 ## Stack
 
